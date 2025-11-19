@@ -39,58 +39,25 @@
     /* grid */
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;margin-top:18px;align-items:center}
 
-    /* --- MODIFIKASI: Ganti gift box dengan gambar --- */
     .gift{
-      width:var(--card-w);height:var(--card-h);margin:0 auto;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;transform-style:preserve-3d;perspective:800px;
-      /* Hilangkan background gradient, ganti dengan image */
-      background: none;
-      /* Tambahkan efek hover */
-      transition: transform 0.3s ease, filter 0.3s ease;
+      width:var(--card-w);height:var(--card-h);margin:0 auto;border-radius:14px;background:linear-gradient(180deg,#ffeedd 0%, #ffdcb8 100%);
+      position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;transform-style:preserve-3d;perspective:800px;overflow:visible
     }
-    .gift:hover{
-      transform:translateY(-8px) rotateX(8deg) rotateY(-6deg) scale(1.05);
-      filter: brightness(1.1) saturate(1.1);
-    }
-    .gift img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 14px;
-      display: block;
-    }
-    .gift .glow{position:absolute;inset:-8px;border-radius:14px;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);}
 
-    /* --- MODIFIKASI: Winner Overlay --- */
-    .winnerOverlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);z-index:60;padding:22px}
-    .winnerCard{
-      /* Ganti background gradient dengan gambar kedua */
-      background: url('https://i.ibb.co/0jVfZmB/gingerbread-frame.png') no-repeat center center;
-      background-size: cover;
-      padding: 22px;
-      border-radius: 16px;
-      min-width: 360px;
-      box-shadow: 0 20px 50px rgba(2,6,23,0.6);
-      text-align: center;
-      position: relative;
-      /* Tambahkan overlay putih semi-transparan agar teks tetap terbaca */
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(255,255,255,0.85);
-        border-radius: 16px;
-        z-index: 1;
-      }
-      > * {
-        position: relative;
-        z-index: 2;
-      }
-    }
-    .winnerCard h2{margin:0;font-size:26px;color:#8B4513;}
-    .winnerCard p{margin:8px 0 0;font-style:italic;color:#5D4037;}
+    .gift .box-face{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:36px}
+    .gift .lid{height:34%;top:0;background:linear-gradient(180deg,#cc3b3b,#8f1f1f);border-radius:12px 12px 8px 8px}
+    .gift .body{bottom:0;background:linear-gradient(180deg,#ffedd6,#ffd9b0);border-radius:8px}
+    .ribbon{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:64%;height:10px;background:rgba(255,255,255,0.12);border-radius:6px}
+
+    .glow{position:absolute;inset:-8px;border-radius:14px;pointer-events:none;mix-blend-mode:screen}
+
+    .gift:hover{transform:translateY(-8px) rotateX(8deg) rotateY(-6deg) scale(1.05)}
+
+    /* winner overlay */
+    .winnerOverlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(1,6,16,0.55),rgba(2,8,20,0.8));z-index:60;padding:22px}
+    .winnerCard{background:linear-gradient(180deg,#fff 0%,#fffbf0 100%);color:#111;padding:22px;border-radius:16px;min-width:360px;box-shadow:0 20px 50px rgba(2,6,23,0.6);text-align:center}
+    .winnerCard h2{margin:0;font-size:26px}
+    .winnerCard p{margin:8px 0 0;font-style:italic;color:#333}
 
     /* snow */
     #snowCanvas{position:fixed;inset:0;pointer-events:none;z-index:10}
@@ -200,9 +167,10 @@
         const el = document.createElement('div'); el.className='gift'; el.setAttribute('role','listitem');
         el.dataset.name = p.name; el.dataset.wish = p.wish;
 
-        // --- MODIFIKASI: Ganti konten gift box dengan gambar ---
         el.innerHTML = `
-          <img src="https://i.ibb.co/0jVfZmB/gingerbread-frame.png" alt="Gingerbread Cookie" />
+          <div class="box-face lid"></div>
+          <div class="box-face body"></div>
+          <div class="ribbon"></div>
           <div class="glow"></div>
         `;
 
